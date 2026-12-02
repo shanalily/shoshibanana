@@ -35,7 +35,9 @@ def check_link(value, current_path)
   end
 end
 
-%w[index.html about/index.html archive/index.html 404.html feed.xml assets/main.css].each do |path|
+%w[index.html about/index.html archive/index.html 404.html feed.xml assets/main.css
+   assets/fonts/unifrakturmaguntia/UnifrakturMaguntia-Book.ttf
+   assets/fonts/unifrakturmaguntia/OFL.txt].each do |path|
   check(ROOT.join(path).file?, "Missing output: #{path}")
 end
 
@@ -92,7 +94,8 @@ ROOT.glob("**/*", File::FNM_DOTMATCH).each do |file|
   next if file.directory?
   path = file.relative_path_from(ROOT).to_s
   check(path !~ %r{(^|/)[._]|README|Gemfile|script/|test/|vendor/}i, "Non-site file published: #{path}")
-  check(%w[.html .css .xml .svg .png .jpg .jpeg .gif .webp .ico .woff .woff2].include?(file.extname), "Unexpected artifact file: #{path}")
+  font_license = path == "assets/fonts/unifrakturmaguntia/OFL.txt"
+  check(font_license || %w[.html .css .xml .svg .png .jpg .jpeg .gif .webp .ico .ttf .woff .woff2].include?(file.extname), "Unexpected artifact file: #{path}")
   next unless %w[.html .css .xml .svg].include?(file.extname)
   text = file.read
   check(text !~ /BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY|github_pat_|ghp_[A-Za-z0-9]{36}|\/home\/|@users\.noreply\.github\.com/, "Possible private data in #{path}")

@@ -112,9 +112,25 @@ the Docker helper, and the workflow; keep them aligned when upgrading.
   ```
 
 The site inherits Minima's responsive layout, semantic landmarks and local CSS.
-A small header override keeps labeled navigation visible at every screen size;
-`assets/main.scss` adds darker text/links and a visible keyboard focus outline.
+A small header override keeps labeled navigation visible at every screen size.
+`assets/main.scss` uses purple links (`#6f2da8`) with darker-purple hover/focus
+(`#45136a`), darker metadata, and a visible keyboard focus outline. Only the
+masthead/site title uses the ornate blackletter **UnifrakturMaguntia** font;
+body text and post headings retain Minima's legible defaults. The title scales
+and wraps on narrow screens, with `font-display: swap` and serif fallbacks.
 No custom theme fork or front-end build tool is needed.
+
+### Display-font attribution
+
+The unmodified `assets/fonts/unifrakturmaguntia/UnifrakturMaguntia-Book.ttf`
+comes from the official [Google Fonts source directory](https://github.com/google/fonts/tree/26be2797742d47542bd5e8e9153cea3a792fba85/ofl/unifrakturmaguntia).
+Copyright © 2010 j. 'mach' wust (reserved font name UnifrakturMaguntia) and
+© 2009 Peter Wiegel. It is redistributed under the **SIL Open Font License 1.1**;
+the complete required copyright/license notice is included alongside the font
+in [OFL.txt](assets/fonts/unifrakturmaguntia/OFL.txt) and in the built website.
+That license covers the font, not this whole repository. Preserve it when
+redistributing the font. The font is self-hosted: no Google Fonts/CDN request,
+tracking, extra JavaScript or font build step is used.
 
 ## Review, then enable Pages
 

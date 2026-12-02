@@ -1,9 +1,45 @@
 ---
 ---
-// Retain Minima, with darker text/links and always-visible mobile navigation.
-$brand-color: #1756a9;
+// Keep Minima's layout and body typography; customize only accents and masthead.
+$brand-color: #6f2da8;
+$link-active-color: #45136a;
 $grey-color: #666;
 @import "minima";
+
+@font-face {
+  font-family: "UnifrakturMaguntia";
+  src: url("{{ '/assets/fonts/unifrakturmaguntia/UnifrakturMaguntia-Book.ttf' | relative_url }}") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.site-title {
+  font-family: "UnifrakturMaguntia", "Palatino Linotype", Georgia, serif;
+  font-size: clamp(2rem, calc(7vw + 1rem), 2.75rem);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: normal;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+a,
+a:visited,
+.site-title,
+.site-title:visited,
+.site-nav .page-link {
+  color: $brand-color;
+}
+
+a:hover,
+a:focus-visible,
+.site-title:hover,
+.site-title:focus-visible,
+.site-nav .page-link:hover,
+.site-nav .page-link:focus-visible {
+  color: $link-active-color;
+}
 
 .site-header .wrapper {
   display: flex;
