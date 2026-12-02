@@ -115,8 +115,8 @@ the Docker helper, and the workflow; keep them aligned when upgrading.
 
 The site inherits Minima's responsive layout, semantic landmarks and local CSS.
 A small header override keeps labeled navigation visible at every screen size.
-`assets/main.scss` uses purple links (`#6f2da8`) with darker-purple hover/focus
-(`#45136a`), darker metadata, and a visible keyboard focus outline. Only the
+`assets/main.scss` uses orange links (`#c2410c`) with darker-orange hover/focus
+(`#9a3412`), darker metadata, and a visible keyboard focus outline. Only the
 masthead/site title uses the ornate blackletter **UnifrakturMaguntia** font;
 body text and post headings retain Minima's legible defaults. The title scales
 and wraps on narrow screens, with `font-display: swap` and serif fallbacks.
