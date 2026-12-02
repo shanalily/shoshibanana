@@ -47,7 +47,7 @@ html_files.each do |file|
   doc = document(path)
   check(doc.at_css("html")["lang"] == "en", "Missing language: #{path}")
   check(doc.at_css('meta[name="viewport"]'), "Missing mobile viewport: #{path}")
-  check(doc.at_css("main") && doc.at_css("h1"), "Missing main landmark or heading: #{path}")
+  check(doc.at_css("main") && (doc.at_css("h1") || (path == "index.html" && doc.at_css(".site-title"))), "Missing main landmark or heading: #{path}")
   check(!doc.at_css("title").text.strip.empty?, "Missing title: #{path}")
   check(doc.css("script").all? { |node| node["type"] == "application/ld+json" }, "Unexpected JavaScript: #{path}")
   check(doc.at_css('nav[aria-label="Main navigation"]'), "Missing labeled navigation: #{path}")
@@ -87,7 +87,10 @@ check([img["width"].to_i, img["height"].to_i] == [w, h], "Image dimensions diffe
 home = document("index.html")
 archive = document("archive/index.html")
 about = document("about/index.html").at_css(".post-content")
-check(about.text.strip == "A place to post about work, hobbies, and misc. things I like. Expect many lists.", "About text differs from the owner's supplied copy")
+check(about.at_css("p").text.strip == "A place to post about work, hobbies, and misc. things I like. I love reading but am averse to writing. Expect many lists.", "About text differs from the owner's supplied copy")
+check(about.css("figcaption a").any? { |a| a["href"] == "https://viewfinders.io/author/deirdre-malfatto/" }, "Missing photo credit link")
+check(home.css("h1, h2.page-heading").none? { |h| h.text.strip == "Shoshibanana" }, "Duplicate homepage branding")
+check(home.at_css('meta[name="description"]')["content"] == "100% vibe-coded", "Wrong site description")
 %w[/about/ /archive/].each do |path|
   check(home.css("nav a").any? { |a| a["href"] == "#{BASE.chomp('/')}#{path}" }, "Missing navigation: #{path}")
 end
