@@ -1,9 +1,10 @@
 # Shoshibanana
 
 A small personal Jekyll blog for **shanalily**, using the established
-[Minima](https://github.com/jekyll/minima) theme. The introduction, About page,
-and welcome post are explicitly starter content, not a biography or personal
-update. No analytics, custom domain, or JavaScript is configured.
+[Minima](https://github.com/jekyll/minima) theme. The home introduction and
+welcome post are explicitly starter content, not a biography or personal update.
+The About page uses the owner's supplied wording. No analytics, custom domain,
+or JavaScript is configured.
 
 Expected project-site address: **https://shanalily.github.io/shoshibanana/**
 This is the intended address, **not confirmation of a live site**.
@@ -74,7 +75,8 @@ the Docker helper, and the workflow; keep them aligned when upgrading.
 
 ## Write and customize
 
-- Replace `index.md` and `about.md` with an introduction you want public.
+- Replace the starter introduction in `index.md` when ready. The current
+  `about.md` uses the owner's exact supplied text; edit it only when desired.
 - Edit `_config.yml` for title, description, author and navigation (`header_pages`).
   Keep `url: "https://shanalily.github.io"` and `baseurl: "/shoshibanana"` for
   this project site. Do not rename the repository to a profile/user site.

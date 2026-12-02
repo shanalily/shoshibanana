@@ -65,6 +65,8 @@ css.scan(/url\(["']?([^\)"']+)["']?\)/).flatten.each { |url| check_link(url, "as
 
 home = document("index.html")
 archive = document("archive/index.html")
+about = document("about/index.html").at_css(".post-content")
+check(about.text.strip == "A place to post about work, hobbies, and misc. things I like. Expect many lists.", "About text differs from the owner's supplied copy")
 %w[/about/ /archive/].each do |path|
   check(home.css("nav a").any? { |a| a["href"] == "#{BASE.chomp('/')}#{path}" }, "Missing navigation: #{path}")
 end
