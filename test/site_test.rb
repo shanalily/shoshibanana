@@ -1,0 +1,100 @@
+# Offline checks against the actual production build, not the source templates.
+require "nokogiri"
+require "uri"
+require "pathname"
+
+ROOT = Pathname.new(File.expand_path("../_site", __dir__))
+ORIGIN = "https://shanalily.github.io"
+BASE = "/shoshibanana/"
+
+$assertions = 0
+def check(condition, message)
+  raise message unless condition
+  $assertions += 1
+end
+
+def document(path)
+  Nokogiri::HTML5(ROOT.join(path).read)
+end
+
+def check_link(value, current_path)
+  return if value.nil? || value.empty? || value.start_with?("#", "mailto:", "tel:")
+
+  uri = URI.join("#{ORIGIN}#{BASE}#{current_path}", value)
+  return unless uri.host == URI(ORIGIN).host
+
+  check(uri.path.start_with?(BASE), "Link escapes project baseurl: #{value} in #{current_path}")
+  relative = URI::DEFAULT_PARSER.unescape(uri.path.delete_prefix(BASE))
+  target = ROOT.join(relative).cleanpath
+  check(target.to_s.start_with?("#{ROOT}/") || target == ROOT, "Unsafe link: #{value}")
+  target = target.join("index.html") if target.directory?
+  check(target.file?, "Broken internal link: #{value} in #{current_path}")
+  if uri.fragment && !uri.fragment.empty? && target.extname == ".html"
+    ids = Nokogiri::HTML5(target.read).css("[id]").map { |node| node["id"] }
+    check(ids.include?(URI::DEFAULT_PARSER.unescape(uri.fragment)), "Missing anchor: #{value}")
+  end
+end
+
+%w[index.html about/index.html archive/index.html 404.html feed.xml assets/main.css].each do |path|
+  check(ROOT.join(path).file?, "Missing output: #{path}")
+end
+
+html_files = ROOT.glob("**/*.html")
+html_files.each do |file|
+  path = file.relative_path_from(ROOT).to_s
+  doc = document(path)
+  check(doc.at_css("html")["lang"] == "en", "Missing language: #{path}")
+  check(doc.at_css('meta[name="viewport"]'), "Missing mobile viewport: #{path}")
+  check(doc.at_css("main") && doc.at_css("h1"), "Missing main landmark or heading: #{path}")
+  check(!doc.at_css("title").text.strip.empty?, "Missing title: #{path}")
+  check(doc.css("script").all? { |node| node["type"] == "application/ld+json" }, "Unexpected JavaScript: #{path}")
+  check(doc.at_css('nav[aria-label="Main navigation"]'), "Missing labeled navigation: #{path}")
+  check(doc.css('nav input[type="checkbox"]').empty?, "Navigation must not depend on a hidden checkbox: #{path}")
+  doc.css("img").each { |img| check(img.key?("alt"), "Missing image alternative: #{path}") }
+  doc.css("a[href], link[href], [src]").each do |node|
+    check_link(node["href"] || node["src"], path)
+  end
+end
+
+css = ROOT.join("assets/main.css").read
+check(css.include?("flex-wrap: wrap"), "Header must wrap on small screens")
+check(css.include?("a:focus-visible"), "Missing visible keyboard focus style")
+css.scan(/url\(["']?([^\)"']+)["']?\)/).flatten.each { |url| check_link(url, "assets/main.css") }
+
+home = document("index.html")
+archive = document("archive/index.html")
+%w[/about/ /archive/].each do |path|
+  check(home.css("nav a").any? { |a| a["href"] == "#{BASE.chomp('/')}#{path}" }, "Missing navigation: #{path}")
+end
+check(home.at_css('link[rel="canonical"]')["href"] == "#{ORIGIN}#{BASE}", "Wrong canonical home URL")
+check(home.at_css('link[type="application/atom+xml"]')["href"] == "#{ORIGIN}#{BASE}feed.xml", "Wrong feed discovery URL")
+check(home.at_css('link[rel="stylesheet"]')["href"] == "#{BASE}assets/main.css", "Wrong stylesheet path")
+
+feed = Nokogiri::XML(ROOT.join("feed.xml").read) { |config| config.strict.nonet }
+ns = { "atom" => "http://www.w3.org/2005/Atom" }
+entries = feed.xpath("/atom:feed/atom:entry", ns)
+check(!entries.empty?, "Expected at least one published post")
+entries.each do |entry|
+  url = entry.at_xpath("atom:link[@rel='alternate']", ns)["href"]
+  check(url.start_with?("#{ORIGIN}#{BASE}"), "Wrong post URL in feed: #{url}")
+  check_link(url, "feed.xml")
+  check(home.css("a").any? { |a| a["href"] == URI(url).path }, "Post missing from home: #{url}")
+  check(archive.css("a").any? { |a| a["href"] == URI(url).path }, "Post missing from archive: #{url}")
+  content = Nokogiri::HTML5.fragment(entry.at_xpath("atom:content", ns).text)
+  content.css("a[href], [src]").each { |node| check_link(node["href"] || node["src"], URI(url).path.delete_prefix(BASE)) }
+end
+
+# Fail closed on accidental source, operational files, credentials, or symlinks.
+# This is a guardrail, not a substitute for reviewing everything made public.
+ROOT.glob("**/*", File::FNM_DOTMATCH).each do |file|
+  next if file.basename.to_s == "."
+  check(!file.symlink?, "Symlink in published artifact: #{file}")
+  next if file.directory?
+  path = file.relative_path_from(ROOT).to_s
+  check(path !~ %r{(^|/)[._]|README|Gemfile|script/|test/|vendor/}i, "Non-site file published: #{path}")
+  check(%w[.html .css .xml .svg .png .jpg .jpeg .gif .webp .ico .woff .woff2].include?(file.extname), "Unexpected artifact file: #{path}")
+  next unless %w[.html .css .xml .svg].include?(file.extname)
+  text = file.read
+  check(text !~ /BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY|github_pat_|ghp_[A-Za-z0-9]{36}|\/home\/|@users\.noreply\.github\.com/, "Possible private data in #{path}")
+end
+puts "Site checks passed (#{$assertions} assertions; #{html_files.length} HTML pages; #{entries.length} feed entries)."

@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+export JEKYLL_ENV=production
+bundle exec jekyll clean
+bundle exec jekyll build --strict_front_matter --trace
+bundle exec ruby test/site_test.rb

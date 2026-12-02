@@ -1,0 +1,26 @@
+---
+---
+// Retain Minima, with darker text/links and always-visible mobile navigation.
+$brand-color: #1756a9;
+$grey-color: #666;
+@import "minima";
+
+.site-header .wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 1rem;
+}
+
+.site-nav {
+  position: static;
+  float: none;
+  border: 0;
+  background: transparent;
+}
+
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}

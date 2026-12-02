@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Project-only Ruby environment; no host Ruby installation or credential mounts.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+ports=()
+if [[ ${1:-} == serve ]]; then
+  shift
+  ports=(-p "127.0.0.1:${PORT:-4000}:4000")
+  set -- bundle exec jekyll serve --host 0.0.0.0 "$@"
+elif [[ $# == 0 ]]; then
+  set -- sh script/check
+fi
+exec docker run --rm --init --user "$(id -u):$(id -g)" \
+  --cap-drop ALL --security-opt no-new-privileges "${ports[@]}" \
+  -e HOME=/tmp -e GEM_HOME=/work/vendor/gems \
+  -e BUNDLE_APP_CONFIG=/work/.bundle -e BUNDLE_PATH=/work/vendor/bundle \
+  -e PATH=/work/vendor/gems/bin:/usr/local/bundle/bin:/usr/local/bin:/usr/bin:/bin \
+  -e JEKYLL_ENV=production \
+  -v "$PWD:/work" -w /work \
+  ruby:3.3-bookworm@sha256:e2bd2e75c5543d79ce392526f3b53ebae08d7004449771fac54d4303ab1ec22d \
+  sh -c '
+    gem list -i bundler -v 2.6.9 >/dev/null || gem install bundler -v 2.6.9 --no-document
+    exec "$@"
+  ' sh "$@"

@@ -1,0 +1,13 @@
+<header class="site-header" role="banner">
+  <div class="wrapper">
+    <a class="site-title" rel="author" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      {% for path in site.header_pages %}
+        {% assign destination = site.pages | where: 'path', path | first %}
+        {% if destination.title %}
+          <a class="page-link" href="{{ destination.url | relative_url }}"{% if page.url == destination.url %} aria-current="page"{% endif %}>{{ destination.title | escape }}</a>
+        {% endif %}
+      {% endfor %}
+    </nav>
+  </div>
+</header>

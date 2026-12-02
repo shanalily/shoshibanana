@@ -1,0 +1,33 @@
+title: Shoshibanana
+author: shanalily
+description: A personal blog. Starter content, ready to make your own.
+url: "https://shanalily.github.io"
+baseurl: "/shoshibanana"
+lang: en
+timezone: Etc/UTC
+
+theme: minima
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+header_pages:
+  - about.md
+  - archive.html
+show_excerpts: true
+permalink: /:year/:month/:day/:title/
+sass:
+  sourcemap: never
+
+# Only rendered website content belongs in the Pages artifact.
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - script
+  - test
+  - .bundle
+  - .github
+  - .gitignore
+  - .ruby-version
