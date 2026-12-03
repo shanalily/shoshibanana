@@ -41,6 +41,49 @@ a:focus-visible,
   color: $link-active-color;
 }
 
+// Pale grey/white diamond tiling on the outer page; reading column stays solid white.
+body {
+  background-color: #eceff1;
+  background-image:
+    linear-gradient(45deg, #fff 25%, transparent 25%),
+    linear-gradient(135deg, #fff 25%, transparent 25%),
+    linear-gradient(225deg, #fff 25%, transparent 25%),
+    linear-gradient(315deg, #fff 25%, transparent 25%);
+  background-size: 2rem 2rem;
+}
+
+.site-header {
+  border-top: 0;
+  border-bottom: 0;
+}
+
+.site-header .wrapper,
+.page-content .wrapper,
+.site-footer .wrapper {
+  box-sizing: border-box;
+  max-width: 800px;
+  background: #fff;
+}
+
+.page-content {
+  padding: 0;
+}
+
+.page-content .wrapper {
+  padding-top: 1.875rem;
+  padding-bottom: 1.875rem;
+}
+
+.site-footer {
+  padding: 0;
+  border-top: 0;
+}
+
+.site-footer .wrapper {
+  padding-top: 1.875rem;
+  padding-bottom: 1.875rem;
+}
+
 .site-header .wrapper {
   display: flex;
   flex-wrap: wrap;
@@ -80,4 +123,90 @@ a:focus-visible {
 
 .profile-figure figcaption {
   font-size: 0.875rem;
+}
+
+.post-tags {
+  display: inline;
+  margin: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.post-header .post-tags {
+  display: block;
+}
+
+.post-tags li {
+  display: inline-block;
+  margin: 0 0.25rem 0 0;
+}
+
+.post-tag {
+  display: inline-block;
+  padding: 0 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: 1rem;
+  text-decoration: none;
+}
+
+.tag-filter {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin: 0.5rem 0.75rem 1rem;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid #c2410c;
+  background:
+    linear-gradient(135deg, rgba(194, 65, 12, 0.08) 25%, transparent 25%) 0 0 / 1rem 1rem,
+    #fff7f1;
+}
+
+.tag-filter[hidden] {
+  display: none;
+}
+
+// Diamond ends: rotated squares centred on the left and right edges.
+.tag-filter::before,
+.tag-filter::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 1px solid #c2410c;
+  background: #fff;
+  pointer-events: none;
+}
+
+.tag-filter::before {
+  left: -0.45rem;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.tag-filter::after {
+  right: -0.45rem;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.tag-filter label {
+  font-weight: 600;
+}
+
+.tag-filter select,
+.tag-filter button {
+  font: inherit;
+  max-width: 100%;
+}
+
+.tag-filter select:focus-visible,
+.tag-filter button:focus-visible {
+  outline: 2px solid #9a3412;
+  outline-offset: 2px;
+}
+
+.tag-status {
+  margin: 0.5rem 0 1rem;
+  color: #595959;
 }
