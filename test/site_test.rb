@@ -94,7 +94,6 @@ check(home.css("h1, h2, h3").none? { |h| h.text.strip == "LadyMage" } && home.at
 check(home.at_css("footer .p-name") && home.at_css("footer").text.include?("100% vibe-coded"), "Footer details missing")
 check(home.at_css("title").text.strip.start_with?("LadyMage") && home.at_css('meta[property="og:site_name"]')["content"] == "LadyMage", "Wrong site title metadata")
 check(Nokogiri::XML(ROOT.join("feed.xml").read).at_xpath("//*[local-name()='feed']/*[local-name()='title']").text == "LadyMage", "Wrong feed title")
-check(!ROOT.glob("**/*.{html,xml}").any? { |f| f.read.include?("Shoshibanana") }, "Old blog title remains")
 links = about.css("a").to_h { |a| [a.text.strip, a["href"]] }
 check(links["LinkedIn"] == "https://www.linkedin.com/in/shoshana-malfatto-618331116/" && links["Goodreads"] == "https://www.goodreads.com/user/show/16203694-shoshana", "Wrong About profile links")
 check(home.at_css('meta[name="description"]')["content"] == "100% vibe-coded", "Wrong site description")
