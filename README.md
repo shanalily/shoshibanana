@@ -135,6 +135,8 @@ and a footer override omits the redundant title heading on the home page.
 masthead/site title uses the ornate blackletter **UnifrakturMaguntia** font;
 body text and post headings retain Minima's legible defaults. The title scales
 and wraps on narrow screens, with `font-display: swap` and serif fallbacks.
+The page background is a pale grey and white diamond pattern (CSS gradients only);
+the header, content column and footer stay solid white.
 No custom theme fork or front-end build tool is needed.
 
 ### Display-font attribution
