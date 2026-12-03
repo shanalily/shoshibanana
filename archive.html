@@ -6,6 +6,7 @@ permalink: /archive/
 {% comment %}Filter choices: tags listed in _data/tags.yml plus every tag used by a published post.{% endcomment %}
 <form class="tag-filter" id="tag-filter" hidden>
   <label for="tag-select">Filter by tag</label>
+  <span class="tag-select-sword">
   <select id="tag-select" name="tag">
     <option value="">All posts ({{ site.posts.size }})</option>
     {%- for tag in site.data.tags -%}
@@ -17,6 +18,7 @@ permalink: /archive/
     {%- endunless -%}
     {%- endfor -%}
   </select>
+  </span>
   <button type="button" id="tag-reset" hidden>Show all posts</button>
 </form>
 <p id="tag-status" class="tag-status" role="status" aria-live="polite" hidden></p>

@@ -150,44 +150,15 @@ a:focus-visible {
 }
 
 .tag-filter {
-  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem 0.75rem;
-  margin: 0.5rem 0.75rem 1rem;
-  padding: 0.75rem 1.5rem;
-  border: 1px solid #c2410c;
-  background:
-    linear-gradient(135deg, rgba(194, 65, 12, 0.08) 25%, transparent 25%) 0 0 / 1rem 1rem,
-    #fff7f1;
+  margin: 0.5rem 0 1rem;
 }
 
 .tag-filter[hidden] {
   display: none;
-}
-
-// Diamond ends: rotated squares centred on the left and right edges.
-.tag-filter::before,
-.tag-filter::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  width: 0.9rem;
-  height: 0.9rem;
-  border: 1px solid #c2410c;
-  background: #fff;
-  pointer-events: none;
-}
-
-.tag-filter::before {
-  left: -0.45rem;
-  transform: translateY(-50%) rotate(45deg);
-}
-
-.tag-filter::after {
-  right: -0.45rem;
-  transform: translateY(-50%) rotate(45deg);
 }
 
 .tag-filter label {
@@ -198,6 +169,47 @@ a:focus-visible {
 .tag-filter button {
   font: inherit;
   max-width: 100%;
+}
+
+// Shape only the decorative layer, never the native select or its popup.
+.tag-select-sword {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-width: 0;
+  padding: 0.5rem 1.5rem 0.5rem 3.5rem;
+}
+
+.tag-select-sword::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: $brand-color;
+  // Pommel, grip, crossguard, blade, and point.
+  clip-path: polygon(
+    0 35%, 0.5rem 35%, 0.5rem 42%, 2.5rem 42%,
+    2.5rem 0, 3rem 0, 3rem 20%, calc(100% - 1.5rem) 20%,
+    100% 50%, calc(100% - 1.5rem) 80%, 3rem 80%,
+    3rem 100%, 2.5rem 100%, 2.5rem 58%, 0.5rem 58%,
+    0.5rem 65%, 0 65%
+  );
+  pointer-events: none;
+}
+
+.tag-filter select {
+  position: relative;
+  padding: 0.25rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+.tag-filter select option {
+  background: #fff;
+  color: #222;
 }
 
 .tag-filter select:focus-visible,
