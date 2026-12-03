@@ -43,11 +43,12 @@ a:focus-visible,
 
 // Pale grey/white diamond tiling on the outer page; reading column stays solid white.
 body {
-  background-color: #fff;
+  background-color: #eceff1;
   background-image:
-    linear-gradient(45deg, #eceff1 25%, transparent 25%, transparent 75%, #eceff1 75%),
-    linear-gradient(45deg, #eceff1 25%, transparent 25%, transparent 75%, #eceff1 75%);
-  background-position: 0 0, 1rem 1rem;
+    linear-gradient(45deg, #fff 25%, transparent 25%),
+    linear-gradient(135deg, #fff 25%, transparent 25%),
+    linear-gradient(225deg, #fff 25%, transparent 25%),
+    linear-gradient(315deg, #fff 25%, transparent 25%);
   background-size: 2rem 2rem;
 }
 
