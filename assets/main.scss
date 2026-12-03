@@ -81,3 +81,43 @@ a:focus-visible {
 .profile-figure figcaption {
   font-size: 0.875rem;
 }
+
+.post-tags {
+  display: inline;
+  margin: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.post-header .post-tags {
+  display: block;
+}
+
+.post-tags li {
+  display: inline-block;
+  margin: 0 0.25rem 0 0;
+}
+
+.post-tag {
+  display: inline-block;
+  padding: 0 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: 1rem;
+  text-decoration: none;
+}
+
+.tag-filter label {
+  margin-right: 0.5rem;
+  font-weight: 600;
+}
+
+.tag-filter select,
+.tag-filter button {
+  font: inherit;
+  max-width: 100%;
+}
+
+.tag-status {
+  margin: 0.5rem 0 1rem;
+  color: #595959;
+}

@@ -3,17 +3,40 @@ layout: page
 title: Archive
 permalink: /archive/
 ---
+{% comment %}Filter choices: tags listed in _data/tags.yml plus every tag used by a published post.{% endcomment %}
+<form class="tag-filter" id="tag-filter" hidden>
+  <label for="tag-select">Filter by tag</label>
+  <select id="tag-select" name="tag">
+    <option value="">All posts ({{ site.posts.size }})</option>
+    {%- for tag in site.data.tags -%}
+    <option value="{{ tag | escape }}">{{ tag | escape }} ({{ site.tags[tag].size | default: 0 }})</option>
+    {%- endfor -%}
+    {%- for entry in site.tags -%}
+    {%- unless site.data.tags contains entry[0] -%}
+    <option value="{{ entry[0] | escape }}">{{ entry[0] | escape }} ({{ entry[1].size }})</option>
+    {%- endunless -%}
+    {%- endfor -%}
+  </select>
+  <button type="button" id="tag-reset" hidden>Show all posts</button>
+</form>
+<p id="tag-status" class="tag-status" role="status" aria-live="polite" hidden></p>
+<div id="archive-list">
 {% assign posts_by_year = site.posts | group_by_exp: 'post', 'post.date | date: "%Y"' %}
 {% for year in posts_by_year %}
+<section class="archive-year">
 <h2>{{ year.name }}</h2>
 <ul>
   {% for post in year.items %}
-  <li>
+  <li class="archive-entry" data-tags="{{ post.tags | jsonify | escape }}">
     <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d" }}</time>
     — <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+    {%- include post-tags.html tags=post.tags %}
   </li>
   {% endfor %}
 </ul>
+</section>
 {% else %}
 <p>No posts yet.</p>
 {% endfor %}
+</div>
+<script src="{{ '/assets/archive-filter.js' | relative_url }}" defer></script>

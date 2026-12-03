@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Tag authoring/filter tests: synthetic-fixture build (Docker/Jekyll) + the real
+# filter script run under host Node against a fake DOM. Fixtures stay in .tag-fixture/.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+./script/docker bundle exec ruby test/tags_fixture.rb
+node test/archive_filter_test.js

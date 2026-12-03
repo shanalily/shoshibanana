@@ -4,7 +4,7 @@ A small personal Jekyll blog for **shanalily**, using the established
 [Minima](https://github.com/jekyll/minima) theme. The home introduction and
 welcome post are explicitly starter content, not a biography or personal update.
 The About page uses the owner's supplied wording. No analytics, custom domain,
-or JavaScript is configured.
+is configured. The only JavaScript is the small Archive tag filter.
 
 Expected project-site address: **https://shanalily.github.io/shoshibanana/**
 This is the intended address, **not confirmation of a live site**.
@@ -63,7 +63,10 @@ The preview URL is the same. `script/check` cleans old output, performs a real
 production Jekyll build with strict front matter, and checks generated pages,
 navigation, internal links/assets, the project subpath, canonical URLs, feed,
 mobile/semantic basics, and accidental non-site artifact files. It does not
-contact the future website or require GitHub credentials. A browser check at
+contact the future website or require GitHub credentials. `./script/test-tags`
+builds synthetic tagged posts in a temporary copy (never committed) and runs the
+real `assets/archive-filter.js` under Node 22 against a fake DOM; it is not a
+real-browser test. A browser check at
 both phone and desktop widths is still recommended, including keyboard navigation.
 
 Commit `Gemfile.lock`: it pins the resolved dependencies for local builds and CI.
@@ -96,6 +99,16 @@ the Docker helper, and the workflow; keep them aligned when upgrading.
   Home, Archive and the Atom feed update automatically. Keep at least one post
   to exercise the feed checks. Future posts require another build after their
   publication time; no scheduler is configured.
+- Tag posts with standard Jekyll tags in front matter, e.g.
+  `tags: [books, crafting]`. Each tag links to the Archive filtered to it, and
+  the Archive's **Filter by tag** control (with *Show all posts*) lists every tag
+  used by a published post automatically, so a new tag just needs to be written
+  on a post. Tags are case-sensitive (`Books` and `books` differ); quote tags
+  with special characters, e.g. `tags: ["sci-fi & fantasy"]`. `_data/tags.yml`
+  lists `books`, `games` and `crafting` so they are offered even before any post
+  uses them; add a line there only to offer a tag with no posts yet. Without
+  JavaScript the Archive shows the full post list and hides the filter control.
+  Filtered links look like `/shoshibanana/archive/?tag=books`.
 - For unpublished drafts use `_drafts/title.md`, then preview with
   `./script/docker serve --drafts`. Normal builds omit drafts. Drafts are not a
   safe place to store secrets either.

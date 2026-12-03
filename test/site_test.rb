@@ -49,7 +49,7 @@ html_files.each do |file|
   check(doc.at_css('meta[name="viewport"]'), "Missing mobile viewport: #{path}")
   check(doc.at_css("main") && (doc.at_css("h1") || (path == "index.html" && doc.at_css(".site-title"))), "Missing main landmark or heading: #{path}")
   check(!doc.at_css("title").text.strip.empty?, "Missing title: #{path}")
-  check(doc.css("script").all? { |node| node["type"] == "application/ld+json" }, "Unexpected JavaScript: #{path}")
+  check(doc.css("script").all? { |node| node["type"] == "application/ld+json" || (path == "archive/index.html" && node["src"] == "#{BASE}assets/archive-filter.js") }, "Unexpected JavaScript: #{path}")
   check(doc.at_css('nav[aria-label="Main navigation"]'), "Missing labeled navigation: #{path}")
   check(doc.css('nav input[type="checkbox"]').empty?, "Navigation must not depend on a hidden checkbox: #{path}")
   doc.css("img").each { |img| check(img.key?("alt"), "Missing image alternative: #{path}") }
@@ -128,8 +128,8 @@ ROOT.glob("**/*", File::FNM_DOTMATCH).each do |file|
   path = file.relative_path_from(ROOT).to_s
   check(path !~ %r{(^|/)[._]|README|Gemfile|script/|test/|vendor/}i, "Non-site file published: #{path}")
   font_license = path == "assets/fonts/unifrakturmaguntia/OFL.txt"
-  check(font_license || %w[.html .css .xml .svg .png .jpg .jpeg .gif .webp .ico .ttf .woff .woff2].include?(file.extname), "Unexpected artifact file: #{path}")
-  next unless %w[.html .css .xml .svg].include?(file.extname)
+  check(font_license || path == "assets/archive-filter.js" || %w[.html .css .xml .svg .png .jpg .jpeg .gif .webp .ico .ttf .woff .woff2].include?(file.extname), "Unexpected artifact file: #{path}")
+  next unless %w[.html .css .xml .svg .js].include?(file.extname)
   text = file.read
   check(text !~ /BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY|github_pat_|ghp_[A-Za-z0-9]{36}|\/home\/|@users\.noreply\.github\.com/, "Possible private data in #{path}")
 end

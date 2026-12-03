@@ -1,0 +1,6 @@
+# Tags offered in the Archive filter even before any post uses them.
+# Tags used in post front matter (tags: [books, crafting]) appear automatically;
+# you never need to list them here.
+- books
+- games
+- crafting
