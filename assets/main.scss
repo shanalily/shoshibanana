@@ -171,38 +171,47 @@ a:focus-visible {
   max-width: 100%;
 }
 
-// Shape only the decorative layer, never the native select or its popup.
-.tag-select-sword {
+// Decorate the rod without clipping the native select or its options popup.
+.tag-select-rod {
   position: relative;
   display: inline-flex;
   align-items: center;
+  box-sizing: border-box;
   max-width: 100%;
   min-width: 0;
-  padding: 0.5rem 1.5rem 0.5rem 3.5rem;
+  padding: 0.5rem 2.5rem;
+  background: linear-gradient($brand-color, $brand-color)
+    center / calc(100% - 3rem) 0.4rem no-repeat;
 }
 
-.tag-select-sword::before {
+.tag-select-rod::before,
+.tag-select-rod::after {
   content: "";
   position: absolute;
-  inset: 0;
-  background: $brand-color;
-  // Pommel, grip, crossguard, blade, and point.
-  clip-path: polygon(
-    0 35%, 0.5rem 35%, 0.5rem 42%, 2.5rem 42%,
-    2.5rem 0, 3rem 0, 3rem 20%, calc(100% - 1.5rem) 20%,
-    100% 50%, calc(100% - 1.5rem) 80%, 3rem 80%,
-    3rem 100%, 2.5rem 100%, 2.5rem 58%, 0.5rem 58%,
-    0.5rem 65%, 0 65%
-  );
+  top: 50%;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: url("{{ '/assets/images/fleur-de-lys.svg' | relative_url }}") center / contain no-repeat;
   pointer-events: none;
+}
+
+.tag-select-rod::before {
+  left: 0;
+  transform: translateY(-50%) rotate(-90deg);
+}
+
+.tag-select-rod::after {
+  right: 0;
+  transform: translateY(-50%) rotate(90deg);
 }
 
 .tag-filter select {
   position: relative;
-  padding: 0.25rem;
+  min-width: 0;
+  padding: 0.35rem 0.65rem;
   border: 0;
   border-radius: 0;
-  background: transparent;
+  background: $brand-color;
   color: #fff;
   cursor: pointer;
 }
