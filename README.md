@@ -3,8 +3,8 @@
 A small personal Jekyll blog for **shanalily**, using the established
 [Minima](https://github.com/jekyll/minima) theme. The home introduction and
 welcome post are explicitly starter content, not a biography or personal update.
-The About page uses the owner's supplied wording. No analytics, custom domain,
-is configured. The only JavaScript is the small Archive tag filter.
+The About page uses the owner's supplied wording. No analytics or custom domain is
+configured. The only JavaScript is the small Archive tag filter.
 
 Expected project-site address: **https://shanalily.github.io/shoshibanana/**
 This is the intended address, **not confirmation of a live site**.
