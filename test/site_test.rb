@@ -37,7 +37,7 @@ end
 
 %w[index.html about/index.html archive/index.html 404.html feed.xml assets/main.css
    assets/fonts/unifrakturmaguntia/UnifrakturMaguntia-Book.ttf
-   assets/fonts/unifrakturmaguntia/OFL.txt].each do |path|
+   assets/fonts/unifrakturmaguntia/OFL.txt assets/images/profile-picture.jpg].each do |path|
   check(ROOT.join(path).file?, "Missing output: #{path}")
 end
 
@@ -47,7 +47,7 @@ html_files.each do |file|
   doc = document(path)
   check(doc.at_css("html")["lang"] == "en", "Missing language: #{path}")
   check(doc.at_css('meta[name="viewport"]'), "Missing mobile viewport: #{path}")
-  check(doc.at_css("main") && doc.at_css("h1"), "Missing main landmark or heading: #{path}")
+  check(doc.at_css("main") && (doc.at_css("h1") || (path == "index.html" && doc.at_css(".site-title"))), "Missing main landmark or heading: #{path}")
   check(!doc.at_css("title").text.strip.empty?, "Missing title: #{path}")
   check(doc.css("script").all? { |node| node["type"] == "application/ld+json" }, "Unexpected JavaScript: #{path}")
   check(doc.at_css('nav[aria-label="Main navigation"]'), "Missing labeled navigation: #{path}")
@@ -63,10 +63,34 @@ check(css.include?("flex-wrap: wrap"), "Header must wrap on small screens")
 check(css.include?("a:focus-visible"), "Missing visible keyboard focus style")
 css.scan(/url\(["']?([^\)"']+)["']?\)/).flatten.each { |url| check_link(url, "assets/main.css") }
 
+def luminance(hex)
+  hex.scan(/../).map { |c| v = c.to_i(16) / 255.0; v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055)**2.4 }
+     .zip([0.2126, 0.7152, 0.0722]).sum { |v, w| v * w }
+end
+def contrast(a, b)
+  hi, lo = [luminance(a), luminance(b)].max, [luminance(a), luminance(b)].min
+  (hi + 0.05) / (lo + 0.05)
+end
+check(css =~ /a,\s*a:visited[^{]*\{\s*color:\s*#c2410c/i, "Links must be orange")
+check(css =~ /a:hover[^{]*\{\s*color:\s*#9a3412/i, "Hover/focus must be darker orange")
+check(css !~ /#6f2da8|#45136a/i, "Purple link colors remain")
+check(contrast("c2410c", "ffffff") >= 4.5 && contrast("9a3412", "ffffff") >= 4.5, "Orange links lack contrast")
+
+img = document("about/index.html").at_css("img.profile-picture")
+check(img && img["src"] == "#{BASE}assets/images/profile-picture.jpg" && img["alt"] == "Profile picture", "Missing About profile picture")
+jpg = ROOT.join("assets/images/profile-picture.jpg").binread
+check(jpg.start_with?("\xFF\xD8".b) && jpg.bytesize < 300_000, "Profile image must be an optimized JPEG")
+check(!jpg.include?("Exif") && !jpg.include?("http://ns.adobe.com/xap") && !jpg.include?("Photoshop 3.0"), "Profile image retains metadata")
+w, h = jpg.unpack("C*").each_cons(9).find { |m| m[0] == 0xFF && [0xC0, 0xC2].include?(m[1]) }.then { |m| [m[7] * 256 + m[8], m[5] * 256 + m[6]] }
+check([img["width"].to_i, img["height"].to_i] == [w, h], "Image dimensions differ from markup")
+
 home = document("index.html")
 archive = document("archive/index.html")
 about = document("about/index.html").at_css(".post-content")
-check(about.text.strip == "A place to post about work, hobbies, and misc. things I like. Expect many lists.", "About text differs from the owner's supplied copy")
+check(about.at_css("p").text.strip == "A place to post about work, hobbies, and misc. things I like. I love reading but am averse to writing. Expect many lists.", "About text differs from the owner's supplied copy")
+check(about.css("figcaption a").any? { |a| a["href"] == "https://viewfinders.io/author/deirdre-malfatto/" }, "Missing photo credit link")
+check(home.css("h1, h2.page-heading").none? { |h| h.text.strip == "Shoshibanana" }, "Duplicate homepage branding")
+check(home.at_css('meta[name="description"]')["content"] == "100% vibe-coded", "Wrong site description")
 %w[/about/ /archive/].each do |path|
   check(home.css("nav a").any? { |a| a["href"] == "#{BASE.chomp('/')}#{path}" }, "Missing navigation: #{path}")
 end

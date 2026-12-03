@@ -1,8 +1,8 @@
 ---
 ---
 // Keep Minima's layout and body typography; customize only accents and masthead.
-$brand-color: #6f2da8;
-$link-active-color: #45136a;
+$brand-color: #c2410c;
+$link-active-color: #9a3412;
 $grey-color: #666;
 @import "minima";
 
@@ -59,4 +59,25 @@ a:focus-visible,
 a:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
+}
+
+.profile-picture {
+  display: block;
+  width: 15rem;
+  max-width: 100%;
+  height: auto;
+  margin: 0 0 1.5rem;
+  border-radius: 4px;
+}
+
+.profile-figure {
+  margin: 0 0 1.5rem;
+}
+
+.profile-figure .profile-picture {
+  margin-bottom: 0.5rem;
+}
+
+.profile-figure figcaption {
+  font-size: 0.875rem;
 }

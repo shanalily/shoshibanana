@@ -1,6 +1,5 @@
 ---
 layout: home
-title: Shoshibanana
 ---
 
 Welcome to Shoshibanana, a personal blog by **shanalily**.
