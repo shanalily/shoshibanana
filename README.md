@@ -1,4 +1,4 @@
-# LadyMage
+# Non Sequitor
 
 A small personal Jekyll blog for **shanalily**, using the established
 [Minima](https://github.com/jekyll/minima) theme. The home introduction and
