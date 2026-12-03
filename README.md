@@ -47,6 +47,62 @@ Changes to content rebuild
 automatically; restart after changing `_config.yml`. On Docker hosts where
 file watching is unavailable, use `./script/docker serve --force_polling`.
 
+### In GitHub Codespaces (Herdr + Pi)
+
+The dev container in `.devcontainer/` provides this project's Ruby 3.3
+(the pinned image used by `script/docker`) with Bundler 2.6.9, Node 22, the
+[Herdr](https://herdr.dev) terminal workspace manager and the
+[Pi](https://pi.dev) coding agent, running as the non-root `vscode` user. Exact
+versions are pinned in `.devcontainer/Dockerfile` (downloads are SHA-256
+verified); Pi's dependency tree is locked in `.devcontainer/pi/package-lock.json`.
+Nothing is logged in, started or configured for you, and no credentials are part
+of the image or repository.
+
+1. **Create or open** a Codespace yourself from the repository's **Code →
+   Codespaces** menu. Creating one uses your own Codespaces quota. First creation
+   builds the image and runs `bundle check || bundle install`, which installs gems
+   into the ignored `vendor/bundle`. After editing `.devcontainer/`, run
+   **Codespaces: Rebuild Container** from the Command Palette.
+2. **Run Herdr** in a terminal: `herdr`. Split a pane (`ctrl+b` then `v`, or
+   right-click), then run `pi` in a pane. `ctrl+b` then `q` detaches Herdr and
+   running `herdr` again reattaches. Do not run `herdr update` or `pi update`;
+   change the pinned versions and rebuild instead.
+3. **Log in to Pi with your own GitHub Copilot plan.** In Pi, run
+   `/login github-copilot`, leave the GitHub Enterprise domain blank for
+   github.com, and enter the shown code at GitHub's device page (this works in a
+   remote terminal; if a callback cannot reach Pi, paste the final URL or code
+   back). Then pick a model with `/model`, or list models with
+   `pi --list-models`. The Codespace's own `GITHUB_TOKEN` is repository-scoped and
+   is not a Copilot credential. Pi keeps `auth.json`, `settings.json` and sessions in
+   `~/.pi/agent/`, and Herdr keeps `~/.config/herdr/config.toml` and session state
+   in your home directory. These live only in that Codespace's private home, never
+   in Git; do not commit them or paste keys into the repository. `/logout` removes
+   Pi's credential, and deleting the Codespace removes the rest.
+   Pi can run any command with your permissions; read `docs/security.md` in its
+   package (`/opt/pi/node_modules/@earendil-works/pi-coding-agent/`) and review
+   its changes.
+4. **Preview, build and test** with the native tools (no Docker is needed inside):
+
+   ```sh
+   bundle exec jekyll serve --host 0.0.0.0   # preview; Ctrl-C to stop
+   ./script/check                            # production build + site checks
+   ./script/test-tags                        # tag fixtures and filter script
+   ```
+
+   Port 4000 is forwarded with Codespaces' default **private** visibility (only
+   you can open it; do not make it public). Open the forwarded URL from the Ports
+   tab and add **`/shoshibanana/`**, since the site keeps its project-site
+   `baseurl`. To preview at the root instead, add `--baseurl ""` to the serve
+   command; this changes only that preview and not `_config.yml`.
+   `SITE_NATIVE_RUBY=1`, set by the dev container, makes `script/test-tags` use the
+   container's Ruby rather than start Docker; unset it outside the container.
+   Live reload is not forwarded; refresh the page after edits.
+
+`.github/workflows/devcontainer.yml` builds this configuration with the reference
+devcontainer CLI and runs the build, tag tests and preview inside it on pull
+requests that touch it. That is not a hosted Codespace test; interactive Herdr,
+Pi login and port forwarding in Codespaces are verified manually.
+
 ### With local Ruby
 
 Install Ruby **3.3.x** and Bundler **2.6.9**, then:
@@ -74,7 +130,8 @@ Use `bundle update` deliberately, rerun checks, and review the lockfile diff.
 The Actions workflows are pinned to full commit SHAs; update those deliberately
 too. This custom Actions build uses Jekyll directly, not the `github-pages` gem's
 older dependency set. Ruby versions are specified in `.ruby-version`, the Gemfile,
-the Docker helper, and the workflow; keep them aligned when upgrading.
+the Docker helper, the dev container Dockerfile, and the workflow; keep them
+aligned when upgrading.
 
 ## Write and customize
 

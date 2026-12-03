@@ -1,0 +1,23 @@
+{
+  "name": "Non Sequitor (Jekyll, Herdr, Pi)",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "remoteUser": "vscode",
+  "containerEnv": {
+    // Gems go in the ignored vendor/ directory of the workspace, so they survive rebuilds.
+    "BUNDLE_PATH": "${containerWorkspaceFolder}/vendor/bundle",
+    // Makes script/test-tags use this container's Ruby instead of starting Docker.
+    "SITE_NATIVE_RUBY": "1"
+  },
+  // Safe to repeat: installs only what the locked Gemfile.lock still needs.
+  "postCreateCommand": "bundle check || bundle install",
+  "forwardPorts": [4000],
+  "portsAttributes": {
+    "4000": {
+      "label": "Jekyll preview (open /shoshibanana/)",
+      "protocol": "http",
+      "onAutoForward": "notify"
+    }
+  }
+}

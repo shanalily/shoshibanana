@@ -1,0 +1,8 @@
+{
+  "name": "devcontainer-pi",
+  "private": true,
+  "description": "Pins the Pi CLI and its dependency tree for the dev container image.",
+  "dependencies": {
+    "@earendil-works/pi-coding-agent": "1.8.0"
+  }
+}
