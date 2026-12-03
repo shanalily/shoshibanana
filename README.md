@@ -76,7 +76,8 @@ the Docker helper, and the workflow; keep them aligned when upgrading.
 ## Write and customize
 
 - Replace the starter introduction in `index.md` when ready. The current
-  `about.md` uses the owner's exact supplied text; edit it only when desired.
+  `about.md` uses the owner's exact supplied text plus LinkedIn and Goodreads
+  links; edit it only when desired.
 - Edit `_config.yml` for title, description, author and navigation (`header_pages`).
   Keep `url: "https://shanalily.github.io"` and `baseurl: "/shoshibanana"` for
   this project site. Do not rename the repository to a profile/user site.
@@ -114,7 +115,8 @@ the Docker helper, and the workflow; keep them aligned when upgrading.
   ```
 
 The site inherits Minima's responsive layout, semantic landmarks and local CSS.
-A small header override keeps labeled navigation visible at every screen size.
+A small header override keeps labeled navigation visible at every screen size,
+and a footer override omits the redundant title heading on the home page.
 `assets/main.scss` uses orange links (`#c2410c`) with darker-orange hover/focus
 (`#9a3412`), darker metadata, and a visible keyboard focus outline. Only the
 masthead/site title uses the ornate blackletter **UnifrakturMaguntia** font;
