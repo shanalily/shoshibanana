@@ -2,7 +2,7 @@
 layout: home
 ---
 
-Welcome to LadyMage, a personal blog by **shanalily**.
+And now for something completely different.
 
 This is a starter site. The welcome post explains how to replace this content
 and publish your own writing. Browse the [archive]({{ '/archive/' | relative_url }})
