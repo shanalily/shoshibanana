@@ -1,7 +1,13 @@
 #!/usr/bin/env bash
-# Tag authoring/filter tests: synthetic-fixture build (Docker/Jekyll) + the real
-# filter script run under host Node against a fake DOM. Fixtures stay in .tag-fixture/.
+# Tag authoring/filter tests: synthetic-fixture build (Jekyll) + the real
+# filter script run under Node against a fake DOM. Fixtures stay in .tag-fixture/.
+# The fixture build runs through ./script/docker unless SITE_NATIVE_RUBY=1, which
+# uses the Bundler/Ruby already on PATH (the dev container sets it).
 set -euo pipefail
 cd "$(dirname "$0")/.."
-./script/docker bundle exec ruby test/tags_fixture.rb
+if [[ ${SITE_NATIVE_RUBY:-} == 1 ]]; then
+  bundle exec ruby test/tags_fixture.rb
+else
+  ./script/docker bundle exec ruby test/tags_fixture.rb
+fi
 node test/archive_filter_test.js

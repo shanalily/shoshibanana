@@ -1,0 +1,67 @@
+name: Dev container
+
+# Builds .devcontainer with the reference devcontainer CLI (the same spec Codespaces
+# implements) and runs the documented workflow inside it. It is not a hosted
+# Codespace: no Codespaces resources, registry pushes, secrets or cache credentials.
+on:
+  pull_request:
+    paths:
+      - .devcontainer/**
+      - .github/workflows/devcontainer.yml
+      - script/**
+      - test/**
+      - Gemfile
+      - Gemfile.lock
+      - .ruby-version
+  push:
+    branches: [main]
+    paths:
+      - .devcontainer/**
+      - .github/workflows/devcontainer.yml
+      - script/**
+      - test/**
+      - Gemfile
+      - Gemfile.lock
+      - .ruby-version
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Build and smoke-test dev container
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install devcontainer CLI
+        run: npm install --global --no-audit --no-fund @devcontainers/cli@0.91.0
+      - name: Build image and run lifecycle commands
+        run: devcontainer up --workspace-folder .
+      - name: Check tools, site build, tag tests and preview inside the container
+        run: |
+          devcontainer exec --workspace-folder . bash -euxc '
+            test "$(id -u)" != 0
+            ruby -v | grep -q "ruby 3.3."
+            bundle -v | grep -q "2.6.9"
+            node -v
+            pi --version
+            herdr --version
+            pi --help > /dev/null
+            herdr --help > /dev/null
+            ./script/check
+            ./script/test-tags
+            bundle exec jekyll serve --host 0.0.0.0 --port 4000 > /tmp/serve.log 2>&1 &
+            serve_pid=$!
+            trap "kill $serve_pid" EXIT
+            for _ in $(seq 30); do
+              curl -fsS -o /dev/null http://127.0.0.1:4000/shoshibanana/ && exit 0
+              sleep 2
+            done
+            cat /tmp/serve.log
+            exit 1
+          '
