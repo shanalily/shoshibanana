@@ -8,25 +8,26 @@ excerpt: "A year of reading, distilled into twelve words—not genres or ratings
 
 It's that time of year where I want to turn everything I've done in the last 52 weeks into lists. Reading is probably my most time consuming hobby, so here's my top 10 books of the year, in chronological order of when I read them:
 
-- David Copperfield
-- Dogsbody: Diana does a sad dog book.
-- The Bright Sword
-- Wind and Truth
-- Chain-Gang All-Stars?
+- David Copperfield: This is humorous and heartfelt. It was a bit long but there was something comforting about it, and I was happy to revisit these characters in Demon Copperhead later in the year.
+- Dogsbody: Diana does a sad dog book. I read a bunch of Diana Wynne Jones during this and last year and this one gave me the most feelings of the ones I read in 2026.
+- The Bright Sword: An enjoyable cast of characters. I like that the book evokes the feeling you want out of a King Arthur tale, as opposed to being historically accurate to any given time that a story places the Knights of the Round Table in.
+- Wind and Truth: I just really enjoyed this even though it can be corny and the series was ready to end.
+- Flatland: I picked this up at the Norwescon free library and was pleasantly surprised. I found descriptions of higher dimensions fascinating in a different book that was part of series and therefore much longer, but this packs it into a little novella that also feels very forward thinking for the Victorian Era.
 - The Mirror and the Light: These books feel like A Game of Thrones despite being historical fiction. I started this trilogy this year. I liked this one the best because it was painful seeing the lead-up to what we know happens, despite the fact the Thomas Cromwell is getting a taste of his own medicine.
-- Children of Strife?
-- Wyrd Sisters?
-- Anathem
-- A Trade of Blood
-Flatland? Platform Decay?
+- Children of Strife: The premise of the original book is just too good and carries on to the following books. I like seeing what species evolves rapidly next. This one was weird without being as weird and frustrating as the third book, and deals again with humans thinking they are very special and god-like.
+- Wyrd Sisters? This is the earliest Discworld book I've read yet where I feel like Terry's got it. Equal Rites is technically considered the first 'Witches' book but it should be this IMO. I love Granny Weatherwax, Nanny Ogg, and Magrat.
+- Anathem: I enjoyed this very much, and despite the page count, I was disappointed that it was over. I like the characters, the vibes, and ideas it made me think about.
+- A Trade of Blood: I think this is my favorite of the series so far. I felt like there was just enough information revealed at any given time that I had to find out what would happen next.
 
-I realize none of the nonfiction I read this year made it onto the list. I feel like I might hold nonfiction to a higher standard because the author's opinions and biases feel more significant, whereas in fiction, I think it's easier for an author to show different perspectives while not committing to and preaching any one perspective. However I appreciated most of the nonfiction I read, so here's some called out:
+I realize none of the nonfiction I read this year made it onto the list, and I don't think it's only because it's generally less entertaining. I feel like I might hold nonfiction to a higher standard because the author's opinions and biases feel more significant, whereas in fiction, I think it's easier for an author to show different perspectives while not committing to and preaching any one perspective. However I appreciated most of the nonfiction I read, so here's some examples:
 
 - Say Nothing:
 - The Book of Alchemy: While I have trouble keeping up journaling, I find that when I've picked it up, it's helped me get unstuck in some way. I read this and did over half of the prompts (in order). I like some prompts much better than others. Sometimes is surprises me which prompts I liked, such as writing about furniture (all the beds I've ever slept in, a chair I've sat in).
 - Walkable City: I do like knowing about things like what types of bike lanes work best and how to convert an existing street into something safer, but the author occasionally sounded smug + there's actually a lot that hasn't changed since The Death and Life of Great American Cities.
 - Unmasking Autism: I am not diagnosed with anything, but I figured it would be better to understand neurodivergence in others and possibly myself. I could not stop listening. I had mixed feelings about how some stuff was portrayed. 
 - Trash!: A good short reminder that someone needs to pick up the trash, told in an endearing way.
+
+Favorite read for book club: Chain-Gang All-Stars, it felt like satire while also being about a serious topic. We Do This 'Til We Free Us felt like a good follow up.
 
 I like the stats in GoodReads and StoryGraph, but I wanted something more like Spotify Wrapped with some silly stats thrown in, based more on the vibe and theme of what I consumed this year. I made an agent come up with ideas for me, and this was the one I found was most fun.
 
