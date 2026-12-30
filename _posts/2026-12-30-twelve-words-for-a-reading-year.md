@@ -9,15 +9,16 @@ excerpt: "A year of reading, distilled into twelve words—not genres or ratings
 It's that time of year where I want to turn everything I've done in the last 52 weeks into lists. Reading is probably my most time consuming hobby, so here's my top 10 books of the year, in chronological order of when I read them:
 
 - David Copperfield
-- X
+- Dogsbody: Diana does a sad dog book.
 - The Bright Sword
-- X
 - Wind and Truth
-- X
-- X
-- X
-- X
+- Chain-Gang All-Stars?
+- The Mirror and the Light: These books feel like A Game of Thrones despite being historical fiction. I started this trilogy this year. I liked this one the best because it was painful seeing the lead-up to what we know happens, despite the fact the Thomas Cromwell is getting a taste of his own medicine.
+- Children of Strife?
+- Wyrd Sisters?
 - Anathem
+- A Trade of Blood
+Flatland? Platform Decay?
 
 I realize none of the nonfiction I read this year made it onto the list. I feel like I might hold nonfiction to a higher standard because the author's opinions and biases feel more significant, whereas in fiction, I think it's easier for an author to show different perspectives while not committing to and preaching any one perspective. However I appreciated most of the nonfiction I read, so here's some called out:
 
