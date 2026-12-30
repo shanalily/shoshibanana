@@ -119,6 +119,47 @@ entries.each do |entry|
   content.css("a[href], [src]").each { |node| check_link(node["href"] || node["src"], URI(url).path.delete_prefix(BASE)) }
 end
 
+# The first real post replaces the starter and publishes only the reviewed artwork
+# and prose, not raw reading exports or the local research project.
+reading_path = "2026/12/30/twelve-words-for-a-reading-year/index.html"
+check(ROOT.join(reading_path).file?, "Reading post missing from production build")
+reading = document(reading_path)
+reading_content = reading.at_css(".post-content")
+check(reading.at_css("h1").text.strip == "2026 in twelve reading words", "Wrong reading post title")
+month_words = {
+  "January" => "Agency", "February" => "Domination", "March" => "Entanglement",
+  "April" => "Reconstruction", "May" => "Obligation", "June" => "Selfhood",
+  "July" => "Perspective", "August" => "Contestation", "September" => "Legitimacy",
+  "October" => "Plurality", "November" => "Defiance", "December" => "Reclamation"
+}
+headings = reading_content.css("h2").map { |h| h.text.strip }
+check(headings.first(12) == month_words.map { |month, word| "#{month} — #{word}" }, "Monthly reading sections missing or reordered")
+poster_path = "assets/images/2026-reading-words-retro.svg"
+poster = reading_content.at_css("img")
+check(poster && poster["src"] == "#{BASE}#{poster_path}", "Retro poster path must include baseurl")
+check([poster["width"].to_i, poster["height"].to_i] == [1600, 2000], "Poster dimensions missing")
+check(month_words.all? { |month, word| poster["alt"].include?("#{month}—#{word}") }, "Poster alt text must describe every monthly word")
+check(reading_content.css("img").size == 1 && reading_content.css("img").first.parent.name == "a", "Poster must be first and openable at full size")
+content_html = reading_content.inner_html
+check(content_html.index(poster_path) < content_html.index("<h2"), "Poster must appear before monthly examples")
+check(reading.css(".post-header .post-tag").map(&:text) == ["books"], "Reading post books tag missing")
+source_heading = reading_content.css("h2").find { |h| h.text.strip == "Sources" }
+check(source_heading, "Source section missing")
+sources_list = source_heading.next_element
+check(sources_list.name == "p" && sources_list.text.include?("gpt-6.1-sol") && sources_list.text.include?("GitHub Copilot in Pi"), "AI model attribution missing from Sources")
+check(sources_list.next_element.name == "p" && sources_list.next_element.text.include?("29 December 2026"), "Source consultation date missing")
+check(reading_content.css("ol > li").size == 38, "Expected 38 book-source notes")
+check(reading_content.text.include?("79 of the 92 books") && reading_content.text.include?("interpretations"), "Research coverage and interpretation limits missing")
+check(reading_content.css("a").any? { |a| a["href"] == "#{BASE}assets/reading-words-fonts/" }, "Font source page missing")
+check(ROOT.join("assets/reading-words-fonts/index.html").file?, "Font source page not rendered")
+svg = Nokogiri::XML(ROOT.join(poster_path).read) { |config| config.strict.nonet }
+svg_ns = { "svg" => "http://www.w3.org/2000/svg" }
+check(svg.at_xpath("/svg:svg", svg_ns)["role"] == "img", "SVG accessibility metadata missing")
+check(svg.xpath("//svg:text | //svg:image | //svg:script", svg_ns).empty?, "Poster must have outlined lettering and no external resources/scripts")
+check(svg.xpath("//*[starts-with(@id, 'month-')]").size == 12, "SVG must contain twelve month panels")
+check(!home.text.include?("starter site") && !home.text.include?("Welcome — starter post"), "Starter content remains on homepage")
+check(html_files.none? { |f| f.to_s.include?("/welcome/") }, "Placeholder welcome post still published")
+
 # Fail closed on accidental source, operational files, credentials, or symlinks.
 # This is a guardrail, not a substitute for reviewing everything made public.
 ROOT.glob("**/*", File::FNM_DOTMATCH).each do |file|

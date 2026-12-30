@@ -206,12 +206,20 @@ a:focus-visible {
 }
 
 .tag-filter select {
+  // Native closed-select rendering can ignore custom colors (notably on Safari).
+  // Removing that appearance does not replace the native options popup.
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
   position: relative;
   min-width: 0;
-  padding: 0.35rem 0.65rem;
-  border: 0;
+  padding: 0.5rem 2rem 0.5rem 0.75rem;
+  border: 1px solid $brand-color;
   border-radius: 0;
-  background: $brand-color;
+  background-color: $brand-color;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E");
+  background-position: right 0.65rem center;
+  background-repeat: no-repeat;
   color: #fff;
   cursor: pointer;
 }
