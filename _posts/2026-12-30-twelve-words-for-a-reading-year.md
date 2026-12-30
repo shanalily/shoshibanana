@@ -19,6 +19,13 @@ It's that time of year where I want to turn everything I've done in the last 52 
 - X
 - Anathem
 
+I realize none of the nonfiction I read this year made it onto the list. I feel like I might hold nonfiction to a higher standard because the author's opinions and biases feel more significant, whereas in fiction, I think it's easier for an author to show different perspectives while not committing to and preaching any one perspective. However I appreciated most of the nonfiction I read, so here's some called out:
+
+- Say Nothing:
+- Walkable City: I do like knowing about things like what types of bike lanes work best and how to convert an existing street into something safer, but the author occasionally sounded smug + there's actually a lot that hasn't changed since The Death and Life of Great American Cities.
+- X
+- Unmasking Autism: I am not diagnosed with anything, but I figured it would be better to understand neurodivergence in others and possibly myself. I could not stop listening. I had mixed feelings about how some stuff was portrayed. 
+- Trash!: A good short reminder that someone needs to pick up the trash, told in an endearing way.
 
 I like the stats in GoodReads and StoryGraph, but I wanted something more like Spotify Wrapped with some silly stats thrown in, based more on the vibe and theme of what I consumed this year. I made an agent come up with ideas for me, and this was the one I found was most fun.
 
