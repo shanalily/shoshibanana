@@ -1,0 +1,275 @@
+---
+layout: post
+title: "2026 in twelve reading words"
+date: 2026-12-30 12:00:00 +0000
+tags: [books]
+excerpt: "A year of reading, distilled into twelve words—not genres or ratings, but questions that kept surfacing in very different books."
+---
+
+I don't reliably rate or review books. So instead of giving my reading year a
+score, I tried giving each month a word: not a genre, not something borrowed
+from a title, but a thread connecting some of the books I read.
+
+This started with my Goodreads and StoryGraph exports and became an AI-assisted
+exploration of book descriptions, author commentary, and selected passages.
+The words are interpretations, not an algorithm's verdict on my taste. Some
+months fit more neatly than others.
+
+<a href="{{ '/assets/images/2026-reading-words-retro.svg' | relative_url }}">
+  <img src="{{ '/assets/images/2026-reading-words-retro.svg' | relative_url }}"
+       alt="2026 in twelve reading words: January—Agency; February—Domination; March—Entanglement; April—Reconstruction; May—Obligation; June—Selfhood; July—Perspective; August—Contestation; September—Legitimacy; October—Plurality; November—Defiance; December—Reclamation. Each word uses a different typeface on a muted retro-colored panel."
+       width="1600" height="2000" decoding="async">
+</a>
+
+[Open the full-size poster]({{ '/assets/images/2026-reading-words-retro.svg' | relative_url }}).
+
+## January — Agency
+
+**Who gets to shape a life?**
+
+*David Copperfield* opens by asking whether David will be the hero of his own
+life. In *Dogsbody*, Sirius has to act within a body and a sentence imposed on
+him. *Brigands & Breadknives* offers a gentler version of the question: Fern
+finds that a change of scenery isn't enough to fix a life she no longer wants.
+Different scales, but a shared tension between choosing a path and having one
+assigned. [1][david] [2][dogsbody] [3][brigands]
+
+## February — Domination
+
+**Power doesn't stop at the edge of a body.**
+
+In *Woman on the Edge of Time*, confinement and experimentation take control
+away from Connie. *Future Home of the Living God* turns a pregnancy into a
+subject of surveillance and political coercion. *Where the Axe Is Buried*
+extends the question to a ruler who can move his mind into new bodies to
+maintain power. The technologies differ; the struggle over who gets to decide
+what happens to someone is familiar. [4][woman] [5][future] [6][axe]
+
+## March — Entanglement
+
+**A private decision is rarely only private.**
+
+In *Casual*, a choice about a neural implant and caring for a baby is tangled
+up with law, money, relationships, and medical risk. In *Wolf Hall*, a king's
+marriage is inseparable from religion, succession, and Cromwell's advancement.
+*City of All Seasons* makes the connection literal: two people's attempts to
+communicate across a divide become part of repairing their fractured city.
+[7][casual] [8][wolf] [9][seasons]
+
+## April — Reconstruction
+
+**What does it mean to put something back together?**
+
+*The Bright Sword* asks what can be rebuilt after Camelot's central ideal has
+collapsed. *Mickey7* makes reconstruction bodily—and asks what happens when a
+replacement arrives before its predecessor has finished existing. *The Book
+of Alchemy* brings the word back to ordinary life, presenting journaling as a
+practice for navigating uncertainty, loss, and rebuilding.
+[10][bright] [11][mickey] [12][alchemy]
+
+## May — Obligation
+
+**What do we owe, and who gets to demand it?**
+
+Gideon's hoped-for escape in *Gideon the Ninth* is made conditional on service.
+Cromwell's work in *Bring Up the Bodies* carries a ruler's demands and a
+political price. In *Les Misérables*, Valjean accepts danger to himself to
+prevent another man's wrongful condemnation. Coerced duty, political service,
+and an ethical choice aren't the same thing—but putting them beside one
+another makes the differences interesting.
+[13][gideon] [14][bodies] [15][miserables]
+
+## June — Selfhood
+
+**A person is more than the category assigned to them.**
+
+*Demon Copperhead* gives a child a voice against the institutions and cultural
+stories that make him invisible. *Equal Rites* gives a girl powers that her
+world insists girls cannot have. In *Death of the Author*, writing creates a
+new possibility for Zelu, while success threatens her control over the story.
+These are different fights over who gets to say what someone is.
+[16][demon] [17][equal] [18][author]
+
+## July — Perspective
+
+**The world changes when the frame of experience changes.**
+
+*An Immense World* explores senses that reveal realities unavailable to a
+human observer. *Flatland* turns dimensional limits and disbelief into a
+problem of what a perceiver can recognize. *Platform Decay* presents machine
+preferences and experience from an artificial first-person perspective, while
+*Unmasking Autism* challenges accounts imposed on people from outside their
+experience. None is a substitute for the others; together they make a good
+case against assuming that one vantage point is the whole world.
+[19][immense] [20][flatland] [21][platform] [22][unmasking]
+
+## August — Contestation
+
+**Bodies, territory, and stories become disputed ground.**
+
+*Chain-Gang All-Stars* puts prisoners' freedom inside a corporate spectacle
+whose owners want to preserve it. *Now I Surrender* moves between military
+coercion in the borderlands and attempts to find a truer account of the past.
+*The Raven Tower* brings gods and humans into a struggle over a disputed
+throne. What is being contested—and who is allowed to contest it—matters more
+than simply noticing that all three contain conflict.
+[23][chain] [24][surrender] [25][raven]
+
+## September — Legitimacy
+
+**Who gets to rule, inherit, belong, or be believed?**
+
+The siblings in *Gifted & Talented* want an inheritance to validate their
+worth. *The Mirror & the Light* shows power that depends on a monarch's favor.
+*Automatic Noodle* offers an unexpected neighbor: robots trying to establish
+a place in a human community while a reputation attack threatens their
+business. Recognition by customers isn't the same as royal patronage, but
+both make standing something negotiated rather than guaranteed.
+[26][gifted] [27][mirror] [28][noodle]
+
+## October — Plurality
+
+**There is more than one way to be, know, or live together.**
+
+*Diaspora* places digital communities beside embodied ones. *The Ornament of
+the World* argues for the importance of cultural flourishing across religious
+difference in medieval Iberia. *Witches Abroad* pushes against a single
+prescribed story for another person's life. The month's connection isn't
+that difference automatically produces harmony; it's that a single frame
+cannot comfortably contain every possible life.
+[29][diaspora] [30][ornament] [31][witches]
+
+## November — Defiance
+
+**Keeping room to act under rules made by someone else.**
+
+*Dungeon Crawler Carl* turns survival into compulsory entertainment.
+*Jade War* makes survival require dangerous alliances and compromises with
+inherited honor. *We Do This 'til We Free Us* explicitly treats systems of
+punishment as changeable through collective organizing. Surviving,
+compromising, and organizing aren't equivalent acts of resistance, but the
+contrast is more interesting than a simple tally of rebellious protagonists.
+[32][carl] [33][jadewar] [34][kaba]
+
+## December — Reclamation
+
+**Taking back names, stories, value, and possible futures.**
+
+In *The Tombs of Atuan*, an imposed identity meets the possibility of a life
+beyond it. *The Everlasting* puts a historian and a knight into a struggle to
+rewrite an imposed national legend. *Trash!* recovers value in discarded
+objects and recognition for the labor that keeps a city functioning.
+*Taipei Story* makes a useful complication: seeking family history and
+belonging doesn't guarantee the homecoming someone hoped for. Reclamation
+can be attempted, frustrated, or incomplete.
+[35][atuan] [36][everlasting] [37][trash] [38][taipei]
+
+## A note on the words
+
+The dates here are **reading-completion dates**, with StoryGraph preferred
+where the two exports disagree—not publication dates. Each word is a lens
+on part of that month's reading, not a claim that every book shared one theme.
+The research found usable content sources for **79 of the 92 books** recorded
+as completed in 2026; it does not claim full-text coverage of all of them.
+The examples above have sources, but some other books remain unassessed.
+
+Missing ratings weren't treated as dislike. Themes involving politics,
+disability, or identity aren't conclusions about my beliefs or personal life.
+And the words weren't chosen from book titles: they were checked against the
+read-library title words, including subtitles and obvious plural variants.
+
+## Sources
+
+**AI assistance:** The model used for the research assistance, monthly-word
+interpretations, post drafting, and poster-generation code was
+**`gpt-6.1-sol`**, accessed through GitHub Copilot in Pi. This is the model
+identifier recorded for the session. The model's interpretations are not
+independent evidence about the books; the content sources are listed below.
+
+All sources below were consulted on **29 December 2026**. Most are author or
+publisher descriptions rather than independent critical assessments. Selected
+primary passages support the notes on *David Copperfield*, *Les Misérables*,
+and *Flatland*; the *Platform Decay* evidence comes from its publisher-hosted
+opening excerpt. Some descriptions contain premise-level spoilers.
+
+1. [*David Copperfield*][david] — Dickens's primary text, Chapter 1 opening and the passage introducing employment at Murdstone and Grinby.
+2. [*Dogsbody*][dogsbody] — HarperCollins UK book description.
+3. [*Brigands & Breadknives*][brigands] — Macmillan, Book Details.
+4. [*Woman on the Edge of Time*][woman] — Marge Piercy's official book page.
+5. [*Future Home of the Living God*][future] — the matching Erdrich product description in HarperCollins's public search response; other returned books were ignored.
+6. [*Where the Axe Is Buried*][axe] — Ray Nayler's synopsis, before review quotations.
+7. [*Casual*][casual] — the matching Koji A. Dae product description in the official Tenebrous Press store's public search response.
+8. [*Wolf Hall*][wolf] — Macmillan, Book Details.
+9. [*City of All Seasons*][seasons] — Oliver K. Langmead's book page.
+10. [*The Bright Sword*][bright] — Lev Grossman's synopsis, before the Praise section.
+11. [*Mickey7*][mickey] — Macmillan, Book Details; the novel, not the film.
+12. [*The Book of Alchemy*][alchemy] — Suleika Jaouad's book description.
+13. [*Gideon the Ninth*][gideon] — Macmillan, Book Details.
+14. [*Bring Up the Bodies*][bodies] — Macmillan, Book Details.
+15. [*Les Misérables*][miserables] — Hugo's Preface and the courtroom passage where Valjean identifies himself to prevent another man's condemnation.
+16. [*Demon Copperhead*][demon] — the matching Kingsolver product description in HarperCollins's public search response.
+17. [*Equal Rites*][equal] — the official Terry Pratchett site, book synopsis.
+18. [*Death of the Author*][author] — the matching Okorafor product description in HarperCollins's public search response.
+19. [*An Immense World*][immense] — Ed Yong's book description, before advance praise.
+20. [*Flatland*][flatland] — the second-edition preface, discussing the Square's imprisonment, disbelief, and a dimensional objection.
+21. [*Platform Decay*][platform] — Macmillan, Read Excerpt, Chapter 1 opening; accessible on first inspection, although a later request returned an access error.
+22. [*Unmasking Autism*][unmasking] — Penguin Random House book description.
+23. [*Chain-Gang All-Stars*][chain] — Penguin Random House book description, before Related Genres and Praise.
+24. [*Now I Surrender*][surrender] — Penguin UK book synopsis, before reviews.
+25. [*The Raven Tower*][raven] — Little, Brown / Orbit UK book description.
+26. [*Gifted & Talented*][gifted] — Macmillan, Book Details.
+27. [*The Mirror & the Light*][mirror] — Macmillan, Book Details and opening excerpt.
+28. [*Automatic Noodle*][noodle] — Macmillan, Book Details.
+29. [*Diaspora*][diaspora] — Greg Egan's Synopsis, not the mathematical supplements.
+30. [*The Ornament of the World*][ornament] — Hachette's book description. This records Menocal's thesis, not a claim that her historical interpretation is uncontested.
+31. [*Witches Abroad*][witches] — the official Terry Pratchett site, book synopsis.
+32. [*Dungeon Crawler Carl*][carl] — Matt Dinniman's Book One synopsis, before the audio transcript.
+33. [*Jade War*][jadewar] — Hachette book description for the second volume.
+34. [*We Do This 'til We Free Us*][kaba] — Haymarket Books description, before Author Bios and reviews.
+35. [*The Tombs of Atuan*][atuan] — Ursula K. Le Guin's official site, opening synopsis.
+36. [*The Everlasting*][everlasting] — Macmillan, Book Details, excluding edition features and review quotations.
+37. [*Trash!*][trash] — Melville House's book description, before reviews.
+38. [*Taipei Story*][taipei] — the matching Kuang product description in HarperCollins's public search response.
+
+The poster uses twelve different open-licensed typefaces, with the lettering
+converted to outlines so it looks the same without installing fonts. Font
+sources and design notes are [here]({{ '/assets/reading-words-fonts/' | relative_url }}).
+
+[david]: https://www.gutenberg.org/ebooks/766.txt.utf-8
+[dogsbody]: https://harpercollins.co.uk/products/dogsbody-diana-wynne-jones
+[brigands]: https://us.macmillan.com/books/9781250334886/brigandsbreadknives/
+[woman]: https://margepiercy.com/woman-on-the-edge-of-time
+[future]: https://www.harpercollins.com/search/suggest.json?q=Future%20Home%20of%20the%20Living%20God&resources[type]=product&resources[limit]=3
+[axe]: https://www.raynayler.net/where-the-axe-is-buried.html
+[casual]: https://store.tenebrouspress.com/search/suggest.json?q=Casual&resources[type]=product&resources[limit]=3
+[wolf]: https://us.macmillan.com/books/9781429943284/wolfhall/
+[seasons]: https://oliverlangmead.com/city-of-all-seasons/
+[bright]: https://levgrossman.com/book/the-bright-sword/
+[mickey]: https://us.macmillan.com/books/9781250275035/mickey7/
+[alchemy]: https://www.suleikajaouad.com/the-book-of-alchemy
+[gideon]: https://us.macmillan.com/books/9781250313195/gideontheninth/
+[bodies]: https://us.macmillan.com/books/9781429947657/bringupthebodies/
+[miserables]: https://www.gutenberg.org/cache/epub/135/pg135.txt
+[demon]: https://www.harpercollins.com/search/suggest.json?q=Demon%20Copperhead&resources[type]=product&resources[limit]=3
+[equal]: https://terrypratchett.com/books/equal-rites/
+[author]: https://www.harpercollins.com/search/suggest.json?q=Death%20of%20the%20Author&resources[type]=product&resources[limit]=3
+[immense]: https://edyong.me/an-immense-world
+[flatland]: https://www.gutenberg.org/ebooks/97.txt.utf-8
+[platform]: https://us.macmillan.com/books/9781250827005/platformdecay/
+[unmasking]: https://www.penguinrandomhouse.com/books/688819/unmasking-autism-by-devon-price-phd/
+[chain]: https://www.penguinrandomhouse.com/books/714055/chain-gang-all-stars-by-nana-kwame-adjei-brenyah/
+[surrender]: https://www.penguin.co.uk/books/439624/now-i-surrender-by-enrigue-alvaro/9781787301467
+[raven]: https://www.littlebrown.co.uk/titles/ann-leckie/the-raven-tower/9780356506999/
+[gifted]: https://us.macmillan.com/books/9781250883407/giftedtalented/
+[mirror]: https://us.macmillan.com/books/9781250182494/themirrorthelight/
+[noodle]: https://us.macmillan.com/books/9781250357465/automaticnoodle/
+[diaspora]: https://www.gregegan.net/DIASPORA/DIASPORA.html
+[ornament]: https://www.hachettebookgroup.com/titles/maria-rosa-menocal/the-ornament-of-the-world/9780316168717/
+[witches]: https://terrypratchett.com/books/witches-abroad/
+[carl]: https://mattdinniman.com/books/dungeon-crawler-carl/
+[jadewar]: https://www.hachettebookgroup.com/titles/fonda-lee/jade-war/9780316440929/
+[kaba]: https://www.haymarketbooks.org/books/1664-we-do-this-til-we-free-us
+[atuan]: https://www.ursulakleguin.com/the-tombs-of-atuan
+[everlasting]: https://us.macmillan.com/books/9781250799081/theeverlasting/
+[trash]: https://mhpbooks.com/books/trash/
+[taipei]: https://www.harpercollins.com/search/suggest.json?q=Taipei%20Story&resources[type]=product&resources[limit]=3

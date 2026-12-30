@@ -1,9 +1,9 @@
 # Non Sequitor
 
 A small personal Jekyll blog for **shanalily**, using the established
-[Minima](https://github.com/jekyll/minima) theme. The home introduction and
-welcome post are explicitly starter content, not a biography or personal update.
-The About page uses the owner's supplied wording. No analytics or custom domain is
+[Minima](https://github.com/jekyll/minima) theme. The first post is **2026 in twelve
+reading words**, with a standalone retro poster, monthly book examples, and
+linked content sources. The About page uses the owner's supplied wording. No analytics or custom domain is
 configured. The only JavaScript is the small Archive tag filter.
 
 Expected project-site address: **https://shanalily.github.io/shoshibanana/**
@@ -135,7 +135,7 @@ aligned when upgrading.
 
 ## Write and customize
 
-- Replace the starter introduction in `index.md` when ready. The current
+- The introduction in `index.md` links to Archive and the feed. The current
   `about.md` uses the owner's exact supplied text plus LinkedIn and Goodreads
   links; edit it only when desired.
 - Edit `_config.yml` for title, description, author and navigation (`header_pages`).
@@ -152,7 +152,8 @@ aligned when upgrading.
   ```
 
   Use the intended publication date and write Markdown after the closing `---`.
-  Replace/delete `_posts/2026-01-01-welcome.md` when adding your first real post.
+  The placeholder welcome post has been replaced by
+  `_posts/2026-12-30-twelve-words-for-a-reading-year.md`.
   Home, Archive and the Atom feed update automatically. Keep at least one post
   to exercise the feed checks. Future posts require another build after their
   publication time; no scheduler is configured.
@@ -180,8 +181,8 @@ aligned when upgrading.
   To link another post, capture `post_url` then apply the filter:
 
   ```liquid
-  {% capture destination %}{% post_url 2026-01-01-welcome %}{% endcapture %}
-  [Welcome]({{ destination | relative_url }})
+  {% capture destination %}{% post_url 2026-12-30-twelve-words-for-a-reading-year %}{% endcapture %}
+  [Reading year]({{ destination | relative_url }})
   ```
 
 The site inherits Minima's responsive layout, semantic landmarks and local CSS.
@@ -195,6 +196,21 @@ and wraps on narrow screens, with `font-display: swap` and serif fallbacks.
 The page background is a pale grey and white diamond pattern (CSS gradients only);
 the header, content column and footer stay solid white.
 No custom theme fork or front-end build tool is needed.
+
+### Reading poster
+
+`assets/images/2026-reading-words-retro.svg` is the shareable twelve-word poster.
+All lettering is outlined, so it has no runtime font downloads, external images,
+or JavaScript dependencies. The post's alternative text lists the twelve
+month/word pairs; its monthly headings and prose provide a readable text version.
+The source of each book-content example, the consultation date, and research
+limitations are included in the post itself. No raw reading exports, private
+notes, ratings, or research datasets are published.
+
+The public page generated from `assets/reading-words-fonts.md` records each word's
+typeface, Google Fonts source and original license URL. The SVG contains glyph
+outlines, not redistributed font files. To change the image's lettering, replace
+it with a new outlined export rather than relying on font-family fallbacks.
 
 ### Display-font attribution
 
