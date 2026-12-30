@@ -6,6 +6,26 @@ tags: [books]
 excerpt: "A year of reading, distilled into twelve words—not genres or ratings, but questions that kept surfacing in very different books."
 ---
 
+It's that time of year where I want to turn everything I've done in the last 52 weeks into lists. Reading is probably my most time consuming hobby, so here's my top 10 books of the year, in chronological order of when I read them:
+
+- David Copperfield
+- X
+- The Bright Sword
+- X
+- Wind and Truth
+- X
+- X
+- X
+- X
+- Anathem
+
+
+I like the stats in GoodReads and StoryGraph, but I wanted something more like Spotify Wrapped with some silly stats thrown in, based more on the vibe and theme of what I consumed this year. I made an agent come up with ideas for me, and this was the one I found was most fun.
+
+I love how I'm annoyed that I didn't have more data to work with, but I don't properly review my own reads. I write notes for myself on what I read, but something about reviewing a book on social media often feels impossible. How do I commit to a star count? How do I accurately reflect all of my feelings about a book while also not spending forever fixing grammar and wording so that I am intelligible to people who may see my posts? Perhaps a goal for the new year: put even more personal data online? I kid, but also it turns out there is no public StoryGraph API (yet) which would enable using fun metadata, like mood, which other people have already assigned to books. Exported account data only has personal reviews. If/when the public metadata becomes available, I feel like it could be fun to combine with my spotify data to create playlists for a book I like.
+
+---
+
 I don't reliably rate or review books. So instead of giving my reading year a
 score, I tried giving each month a word: not a genre, not something borrowed
 from a title, but a thread connecting some of the books I read.
