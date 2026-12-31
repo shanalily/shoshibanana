@@ -103,7 +103,7 @@ check(home.at_css('meta[name="description"]')["content"] == "100% vibe-coded", "
 end
 check(home.at_css('link[rel="canonical"]')["href"] == "#{ORIGIN}#{BASE}", "Wrong canonical home URL")
 check(home.at_css('link[type="application/atom+xml"]')["href"] == "#{ORIGIN}#{BASE}feed.xml", "Wrong feed discovery URL")
-check(home.at_css('link[rel="stylesheet"]')["href"] == "#{BASE}assets/main.css", "Wrong stylesheet path")
+check(URI(home.at_css('link[rel="stylesheet"]')["href"]).path == "#{BASE}assets/main.css", "Wrong stylesheet path")
 
 feed = Nokogiri::XML(ROOT.join("feed.xml").read) { |config| config.strict.nonet }
 ns = { "atom" => "http://www.w3.org/2005/Atom" }
@@ -125,7 +125,8 @@ reading_path = "2026/12/30/twelve-words-for-a-reading-year/index.html"
 check(ROOT.join(reading_path).file?, "Reading post missing from production build")
 reading = document(reading_path)
 reading_content = reading.at_css(".post-content")
-check(reading.at_css("h1").text.strip == "2026 in twelve reading words", "Wrong reading post title")
+check(reading.at_css("h1").text.strip == "2026 reading in review", "Wrong reading post title")
+check(reading.at_css('meta[name="description"]')["content"] == "My top ten books of 2026, nonfiction highlights, and an AI-assisted recap that gives each month of reading a word.", "Wrong reading post description")
 month_words = {
   "January" => "Agency", "February" => "Domination", "March" => "Entanglement",
   "April" => "Reconstruction", "May" => "Obligation", "June" => "Selfhood",
@@ -133,15 +134,17 @@ month_words = {
   "October" => "Plurality", "November" => "Defiance", "December" => "Reclamation"
 }
 headings = reading_content.css("h2").map { |h| h.text.strip }
-check(headings.first(12) == month_words.map { |month, word| "#{month} — #{word}" }, "Monthly reading sections missing or reordered")
+check(headings.select { |heading| month_words.keys.any? { |month| heading.start_with?("#{month} — ") } } == month_words.map { |month, word| "#{month} — #{word}" }, "Monthly reading sections missing or reordered")
 poster_path = "assets/images/2026-reading-words-retro.svg"
 poster = reading_content.at_css("img")
 check(poster && poster["src"] == "#{BASE}#{poster_path}", "Retro poster path must include baseurl")
 check([poster["width"].to_i, poster["height"].to_i] == [1600, 2000], "Poster dimensions missing")
+check(poster.parent["class"] == "reading-poster", "Poster responsive styling missing")
+check(ROOT.join("assets/main.css").read.match?(/\.reading-poster img\s*\{[^}]*height:\s*auto/), "Poster must scale proportionally without vertical whitespace")
 check(month_words.all? { |month, word| poster["alt"].include?("#{month}—#{word}") }, "Poster alt text must describe every monthly word")
 check(reading_content.css("img").size == 1 && reading_content.css("img").first.parent.name == "a", "Poster must be first and openable at full size")
 content_html = reading_content.inner_html
-check(content_html.index(poster_path) < content_html.index("<h2"), "Poster must appear before monthly examples")
+check(content_html.index(poster_path) < content_html.index('id="january'), "Poster must appear before monthly examples")
 check(reading.css(".post-header .post-tag").map(&:text) == ["books"], "Reading post books tag missing")
 source_heading = reading_content.css("h2").find { |h| h.text.strip == "Sources" }
 check(source_heading, "Source section missing")

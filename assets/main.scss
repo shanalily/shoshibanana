@@ -104,6 +104,18 @@ a:focus-visible {
   outline-offset: 3px;
 }
 
+// Preserve the poster's aspect ratio when it shrinks to the reading column.
+.reading-poster {
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.reading-poster img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .profile-picture {
   display: block;
   width: 15rem;

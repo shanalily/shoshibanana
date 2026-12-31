@@ -3,7 +3,7 @@ layout: post
 title: "2026 reading in review"
 date: 2026-12-30 12:00:00 +0000
 tags: [books]
-excerpt: "A year of reading, top 10 and distilled into twelve words—not genres or ratings, but questions that kept surfacing in very different books."
+excerpt: "My top ten books of 2026, nonfiction highlights, and an AI-assisted recap that gives each month of reading a word."
 ---
 
 It's that time of year where I want to turn everything I've done in the last 52 weeks into lists. Reading is probably my most time consuming hobby, so here's my top 10 books of the year, in chronological order of when I read them:
@@ -13,10 +13,10 @@ It's that time of year where I want to turn everything I've done in the last 52 
 - *The Bright Sword* by Lev Grossman: An enjoyable cast of characters. I like that the book evokes the feeling you want out of a King Arthur tale, as opposed to being historically accurate to any given time that a story places the Knights of the Round Table in.
 - *Wind and Truth* by Brandon Sanderson: I just really enjoyed this even though it can be corny and the series was ready to end. This is my favorite Sanderson world to be in.
 - *Flatland* by Edwin A. Abbott: I picked this up at the Norwescon free library and was pleasantly surprised. I found descriptions of higher dimensions fascinating in a different book that was part of series and therefore much longer, but this packs it into a little novella that also feels very forward thinking for the Victorian Era.
-- *The Mirror and the Light* by Hilary Mantel: These books feel like *A Game of Thrones* by George R. R. Martin despite being historical fiction. I started this trilogy this year. I liked this one the best because it was painful seeing the lead-up to what we know happens, despite the fact the Thomas Cromwell is getting a taste of his own medicine.
+- *The Mirror and the Light* by Hilary Mantel: These books feel like *A Song of Ice and Fire* (by George R. R. Martin obvs) despite being historical fiction. I started this trilogy this year. I liked this one the best because it was painful seeing the lead-up to what we know happens, despite the fact thet Thomas Cromwell is getting a taste of his own medicine.
 - *Children of Strife* by Adrian Tchaikovsky: The premise of the original book is just too good and carries on to the following books. I like seeing what species evolves rapidly next. This one was weird without being as weird and frustrating as the third book, and deals again with humans thinking they are very special and god-like.
-- *Wyrd Sisters* by Terry Pratchett: This is the earliest Discworld book I've read yet where I feel like Terry's got it. *Equal Rites* by Terry Pratchett is technically considered the first 'Witches' book but it should be this IMO. I love Granny Weatherwax, Nanny Ogg, and Magrat.
-- *Anathem* by Neal Stephenson: I enjoyed this very much, and despite the page count, I was disappointed that it was over. I like the characters, the vibes, and ideas it made me think about.
+- *Wyrd Sisters* by Terry Pratchett: This is the earliest Discworld book I've read yet where I feel like Terry's got it. *Equal Rites* by Terry Pratchett is technically considered the first 'Witches' book but it should be this IMO. I love Granny Weatherwax, Nanny Ogg, and Magrat Garlick.
+- *Anathem* by Neal Stephenson: I enjoyed this very much, and despite the page count, I was disappointed that it was over. I like the characters, the vibes, and the ideas it made me think about.
 - *A Trade of Blood* by Robert Jackson Bennett: I think this is my favorite of the series so far. I felt like there was just enough information revealed at any given time that I had to find out what would happen next.
 
 I realize none of the nonfiction I read this year made it onto the list, and I don't think it's only because it's generally less entertaining. I feel like I might hold nonfiction to a higher standard because the author's opinions and biases feel more significant, whereas in fiction, I think it's easier for an author to show different perspectives while not committing to and preaching any one perspective. However I appreciated most of the nonfiction I read, so here's some examples:
@@ -27,11 +27,11 @@ I realize none of the nonfiction I read this year made it onto the list, and I d
 - *Unmasking Autism* by Devon Price: I am not diagnosed with anything this book is about, but I figured it would be better to understand neurodivergence in others and possibly myself. I could not stop listening. I had mixed feelings about how some stuff was portrayed, but it helped me see that some behaviors I've assumed were abnormal are actually pretty normal (including some I have) and that a diagnoses can be important for helping people to be understood.
 - *Trash!* by Simon Paré-Poupart: A good short reminder that someone needs to pick up the trash, told in an endearing way.
 
-Favorite read for a book club I'm in: *Chain-Gang All-Stars* by Nana Kwame Adjei-Brenyah, it felt like satire while also being about a serious topic. *We Do This 'Til We Free Us* by Mariame Kaba (one of several recommendations on here by my mom) felt like a good follow up that made me think about the role of prisons and what alternatives might exist and how to get there.
+Favorite read for a book club I'm in: *Chain-Gang All-Stars* by Nana Kwame Adjei-Brenyah. It felt like satire while also being about a serious topic. *We Do This 'Til We Free Us* by Mariame Kaba (one of several recommendations on here by my mom) felt like a good follow up that made me think about the role of prisons and what alternatives might exist and how to get there.
 
-I like the stats in GoodReads and StoryGraph, but I wanted something more like Spotify Wrapped with some silly stats thrown in, based more on the vibe and theme of what I consumed this year. I made an agent come up with ideas for me, and this was the one I found was most fun.
+I like the stats in GoodReads and StoryGraph, but I wanted something more like Spotify Wrapped with some silly stats thrown in, based more on the vibe and theme of what I consumed this year. I made an agent come up with ideas for me, and the one below was the one I found was most fun.
 
-I love how I'm annoyed that I didn't have more data to work with, but I don't properly review my own reads. I write notes for myself on what I read, but something about reviewing a book on social media often feels impossible. How do I commit to a star count? How do I accurately reflect all of my feelings about a book while also not spending forever fixing grammar and wording so that I am intelligible to people who may see my posts? Perhaps a goal for the new year: put even more personal data online? I kid, but also it turns out there is no public StoryGraph API (yet) which would enable using fun metadata, like mood, which other people have already assigned to books. Exported account data only has personal reviews. If I value having this data enough, perhaps I could add this at the end of the year, or prioritize adding it for the books I really enjoyed or hated. If/when the public metadata becomes available, I feel like it could be fun to combine with my spotify data to create playlists for a book I like.
+I love how I'm annoyed that I didn't have more data to work with, but I don't properly review my own reads. I write notes for myself on what I read, but something about reviewing a book on social media often feels impossible. How do I commit to a star count? How do I accurately reflect all of my feelings about a book while also not spending forever fixing grammar and wording so that I am intelligible to people who may see my posts? Perhaps a goal for the new year: put even more personal data online? I kid, but also it turns out there is no public StoryGraph API (yet) which would enable using fun metadata, like mood, which other people have already assigned to books. Exported account data only has personal reviews. If I value having this data enough, perhaps I could add this at the end of the year, or prioritize adding it for the books I really enjoyed or hated. If/when the public metadata becomes available, I feel like it could be fun to combine with my Spotify data to create playlists for a book I like.
 
 
 AI Generated Content:
@@ -46,7 +46,7 @@ exploration of book descriptions, author commentary, and selected passages.
 The words are interpretations, not an algorithm's verdict on my taste. Some
 months fit more neatly than others.
 
-<a href="{{ '/assets/images/2026-reading-words-retro.svg' | relative_url }}">
+<a class="reading-poster" href="{{ '/assets/images/2026-reading-words-retro.svg' | relative_url }}">
   <img src="{{ '/assets/images/2026-reading-words-retro.svg' | relative_url }}"
        alt="2026 in twelve reading words: January—Agency; February—Domination; March—Entanglement; April—Reconstruction; May—Obligation; June—Selfhood; July—Perspective; August—Contestation; September—Legitimacy; October—Plurality; November—Defiance; December—Reclamation. Each word uses a different typeface on a muted retro-colored panel."
        width="1600" height="2000" decoding="async">
