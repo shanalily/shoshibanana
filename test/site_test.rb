@@ -126,7 +126,7 @@ check(ROOT.join(reading_path).file?, "Reading post missing from production build
 reading = document(reading_path)
 reading_content = reading.at_css(".post-content")
 check(reading.at_css("h1").text.strip == "2026 reading in review", "Wrong reading post title")
-check(reading.at_css('meta[name="description"]')["content"] == "My top ten books of 2026, nonfiction highlights, a book-club favorite, and an AI-assisted recap that gives each month of reading a word.", "Wrong reading post description")
+check(reading.at_css('meta[name="description"]')["content"] == "My top ten books of 2026, nonfiction highlights, and an AI-assisted recap that gives each month of reading a word.", "Wrong reading post description")
 month_words = {
   "January" => "Agency", "February" => "Domination", "March" => "Entanglement",
   "April" => "Reconstruction", "May" => "Obligation", "June" => "Selfhood",
