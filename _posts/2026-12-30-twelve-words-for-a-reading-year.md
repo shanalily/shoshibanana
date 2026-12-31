@@ -3,7 +3,7 @@ layout: post
 title: "2026 reading in review"
 date: 2026-12-30 12:00:00 +0000
 tags: [books]
-excerpt: "A year of reading, top 10 and distilled into twelve words—not genres or ratings, but questions that kept surfacing in very different books."
+excerpt: "My top ten books of 2026, nonfiction highlights, and an AI-assisted recap that gives each month of reading a word."
 ---
 
 It's that time of year where I want to turn everything I've done in the last 52 weeks into lists. Reading is probably my most time consuming hobby, so here's my top 10 books of the year, in chronological order of when I read them:
@@ -46,7 +46,7 @@ exploration of book descriptions, author commentary, and selected passages.
 The words are interpretations, not an algorithm's verdict on my taste. Some
 months fit more neatly than others.
 
-<a href="{{ '/assets/images/2026-reading-words-retro.svg' | relative_url }}">
+<a class="reading-poster" href="{{ '/assets/images/2026-reading-words-retro.svg' | relative_url }}">
   <img src="{{ '/assets/images/2026-reading-words-retro.svg' | relative_url }}"
        alt="2026 in twelve reading words: January—Agency; February—Domination; March—Entanglement; April—Reconstruction; May—Obligation; June—Selfhood; July—Perspective; August—Contestation; September—Legitimacy; October—Plurality; November—Defiance; December—Reclamation. Each word uses a different typeface on a muted retro-colored panel."
        width="1600" height="2000" decoding="async">
